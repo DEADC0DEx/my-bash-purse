@@ -1,0 +1,171 @@
+[user]
+name = FAKE NAME
+email = FAKE_NAME@FAKEEMAIL.com
+
+# Alias configuration
+[alias]
+# Basic commands
+co = checkout
+# Check out a branch or paths to the working tree
+st = status
+# Show the working tree status
+br = branch
+# List branches
+ci = commit
+# Commit changes
+cm = commit -m
+# Commit with message
+amend = commit --amend
+# Amend the last commit
+undo = git reset HEAD~1 --soft
+# Undo the last commit, keep changes in index
+unstage = reset HEAD --
+# Unstages files
+unstage-all = reset HEAD
+# Unstages all files
+staged = diff --staged
+# Show staged changes
+last = log -1 HEAD
+# Show last commit
+alias = config --get-regexp ^alias\\.
+# List all aliases
+# Advanced commands
+lg = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(auto)%d%C(reset)' --all
+# Show decorated log with graph on the left
+lg1 = log --graph --abbrev-commit --decorate --date=relative --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(bold yellow)%d%C(reset)' --all
+# Variant of the above with relative dates
+lgs = log --graph --oneline --decorate --all -10
+# Short log with graph (last 10 commits)
+find = "!git log --pretty=\"format:%C(yellow)%h  %C(blue)%ad  %C(reset)%s\" --date=short --grep=\"$1\" --all"
+# Find commits by message
+wip = commit -am "WIP"
+# Quick work-in-progress commit
+unwip = reset HEAD~1
+# Undo work-in-progress commit
+save = !git add -A && git commit -m 'SAVEPOINT'
+# Save all changes as savepoint
+load = reset HEAD~1
+# Load last savepoint
+sync = !git fetch && git merge origin/develop
+# Fetch from origin and merge develop branch
+rebase-push = !git pull --rebase && git push
+# Pull with rebase and then push
+oops = commit --amend --no-edit
+# Amend the last commit and include staged changes
+discard = checkout --
+# Discard changes in the working directory
+ignore = "!gi() { curl -sL https://www.toptal.com/developers/gitignore/api/$@ ;}; gi"
+# Generate gitignore files for technologies
+# Diff commands
+pr = difftool -d origin/develop
+# Show diff against develop branch
+# changes = difftool -t bc4 -d -w --ignore-space-at-eol origin/develop
+# Show diff against develop branch with Beyond Compare and some options
+# Branch commands
+cob = "![ -z \"$1\" ] && echo \"Please provide branch name\" && exit 1 || { git fetch origin $1 && git checkout $1 && git submodule update --init; }"
+# Check out a branch and update submodules
+new = checkout -b
+# Create and checkout new branch
+del = branch -d
+# Delete branch (safe)
+delforce = branch -D
+# Force delete branch
+merged = branch --merged
+# List merged branches
+unmerged = branch --no-merged
+# List unmerged branches
+cleanup = "!git branch --merged | grep -v '\\*\\|develop\\|main\\|master' | xargs -n 1 git branch -d"
+# Delete all merged branches except main branches
+recent = for-each-ref --sort=-committerdate --format='%(refname:short)' refs/heads/
+# List branches by recent activity
+# Configuration commands
+getconf = git config --list --show-origin
+# Show all configurations with their origin file
+whoami = "!git config user.name && git config user.email"
+# Show current user info
+stats = shortlog -sn
+# Show commit statistics by author
+# Merge tool configuration
+# Diff tool configuration
+[core]
+        # Use VS Code as default editor
+        editor = code --wait
+        # Handle line endings automatically
+        autocrlf = true
+        # Use more time to avoid accidental detection as binary files
+        bigFileThreshold = 2g
+        # Improve performance for large repositories
+        preloadindex = true
+        fscache = true
+[help]
+# Autocorrect typos in commands after waiting for 2 seconds
+autocorrect = 20
+
+[push]
+        # Only push current branch
+        default = simple
+        # Follow tags when pushing
+        followTags = true
+
+[pull]
+        # Use rebase by default when pulling
+        rebase = true
+
+[fetch]
+        # Automatically prune deleted remote branches
+        prune = true
+
+[diff]
+        # Use VS Code for diffs
+        tool = vscode
+        # Show renames and copies
+        renames = copies
+
+[difftool "vscode"]
+        cmd = code --wait --diff $LOCAL $REMOTE
+
+[merge]
+        # Use VS Code for merges
+        tool = vscode
+        # Include common ancestor in conflict markers
+        conflictstyle = diff3
+
+[mergetool "vscode"]
+        cmd = code --wait $MERGED
+
+[status]
+        # Show untracked files in directories
+        showUntrackedFiles = all
+
+[color]
+        # Enable colors in terminal
+        ui = auto
+
+[color "branch"]
+        current = yellow reverse
+        local = yellow
+        remote = green
+
+[color "diff"]
+        meta = yellow bold
+        frag = magenta bold
+        old = red bold
+        new = green bold
+
+[color "status"]
+        added = yellow
+        changed = green
+        untracked = cyan
+
+[init]
+        # Use main as default branch name
+        defaultBranch = main
+
+[rebase]
+        # Automatically stash and unstash when rebasing
+        autoStash = true
+[filter "lfs"]
+        clean = git-lfs clean -- %f
+        smudge = git-lfs smudge -- %f
+        process = git-lfs filter-process
+        required = true
